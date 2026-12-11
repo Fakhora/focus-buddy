@@ -1,0 +1,594 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fb-bg: 250 246 238;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 249 242 231;
+  --fb-ink: 20 42 44;
+  --fb-muted: 86 105 104;
+  --fb-line: 224 212 192;
+  --fb-primary: 10 101 91;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 187 90 48;
+  --fb-accent-soft: 253 233 213;
+  --fb-accent-ink: 255 255 255;
+  --fb-success: 25 122 80;
+  --fb-warning: 180 128 34;
+  --fb-danger: 174 60 54;
+}
+
+html.dark {
+  --fb-bg: 12 26 24;
+  --fb-surface: 19 36 34;
+  --fb-surface-2: 26 47 44;
+  --fb-ink: 231 246 240;
+  --fb-muted: 158 188 179;
+  --fb-line: 40 64 59;
+  --fb-primary: 92 216 194;
+  --fb-primary-ink: 5 30 26;
+  --fb-accent: 245 173 116;
+  --fb-accent-soft: 54 39 27;
+  --fb-accent-ink: 24 16 12;
+  --fb-success: 112 211 156;
+  --fb-warning: 240 188 96;
+  --fb-danger: 248 126 117;
+}
+
+/* Calm optional palettes. Deliberately soft, readable and not gendered. */
+html.theme-baby-blue:not(.dark) {
+  --fb-bg: 240 247 252;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 230 242 250;
+  --fb-ink: 24 48 66;
+  --fb-muted: 86 111 128;
+  --fb-line: 202 224 238;
+  --fb-primary: 28 94 141;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 43 124 158;
+  --fb-accent-soft: 220 239 249;
+}
+html.dark.theme-baby-blue {
+  --fb-bg: 10 22 34;
+  --fb-surface: 18 34 48;
+  --fb-surface-2: 24 44 61;
+  --fb-ink: 226 240 249;
+  --fb-muted: 157 187 206;
+  --fb-line: 40 66 86;
+  --fb-primary: 111 185 234;
+  --fb-primary-ink: 6 25 40;
+  --fb-accent: 135 199 236;
+  --fb-accent-soft: 31 55 72;
+}
+html.theme-rose-pink:not(.dark) {
+  --fb-bg: 252 243 246;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 250 233 239;
+  --fb-ink: 62 35 48;
+  --fb-muted: 124 91 105;
+  --fb-line: 239 210 221;
+  --fb-primary: 143 61 87;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 176 83 110;
+  --fb-accent-soft: 251 225 235;
+}
+html.dark.theme-rose-pink {
+  --fb-bg: 30 17 24;
+  --fb-surface: 43 26 35;
+  --fb-surface-2: 55 32 43;
+  --fb-ink: 250 230 238;
+  --fb-muted: 202 165 181;
+  --fb-line: 75 45 58;
+  --fb-primary: 242 160 188;
+  --fb-primary-ink: 45 17 28;
+  --fb-accent: 247 183 204;
+  --fb-accent-soft: 67 36 48;
+}
+html.theme-neutral:not(.dark) {
+  --fb-bg: 246 246 244;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 238 239 235;
+  --fb-ink: 37 42 41;
+  --fb-muted: 103 111 109;
+  --fb-line: 219 222 216;
+  --fb-primary: 64 82 78;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 102 113 104;
+  --fb-accent-soft: 231 235 229;
+}
+html.dark.theme-neutral {
+  --fb-bg: 21 23 22;
+  --fb-surface: 30 33 32;
+  --fb-surface-2: 38 42 40;
+  --fb-ink: 236 240 237;
+  --fb-muted: 172 182 177;
+  --fb-line: 55 61 58;
+  --fb-primary: 164 189 180;
+  --fb-primary-ink: 17 25 22;
+  --fb-accent: 184 199 189;
+  --fb-accent-soft: 44 53 48;
+}
+
+/* Vibrant-but-cozy additions. --fb-accent-ink inherits from :root / html.dark. */
+html.theme-fresh-teal:not(.dark) {
+  --fb-bg: 242 249 246;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 226 243 236;
+  --fb-ink: 16 46 43;
+  --fb-muted: 72 101 95;
+  --fb-line: 198 221 211;
+  --fb-primary: 8 104 94;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 176 88 42;
+  --fb-accent-soft: 255 232 216;
+}
+html.dark.theme-fresh-teal {
+  --fb-bg: 10 26 24;
+  --fb-surface: 18 36 33;
+  --fb-surface-2: 25 47 43;
+  --fb-ink: 230 246 240;
+  --fb-muted: 156 190 180;
+  --fb-line: 38 64 58;
+  --fb-primary: 92 216 194;
+  --fb-primary-ink: 5 30 26;
+  --fb-accent: 245 173 116;
+  --fb-accent-soft: 54 39 27;
+}
+html.theme-warm-peach:not(.dark) {
+  --fb-bg: 253 246 240;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 252 235 224;
+  --fb-ink: 58 36 30;
+  --fb-muted: 122 91 80;
+  --fb-line: 238 214 199;
+  --fb-primary: 166 74 45;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 170 92 40;
+  --fb-accent-soft: 255 231 211;
+}
+html.dark.theme-warm-peach {
+  --fb-bg: 30 21 18;
+  --fb-surface: 43 30 26;
+  --fb-surface-2: 56 38 32;
+  --fb-ink: 252 234 225;
+  --fb-muted: 208 170 152;
+  --fb-line: 76 50 42;
+  --fb-primary: 247 172 137;
+  --fb-primary-ink: 46 20 14;
+  --fb-accent: 250 190 145;
+  --fb-accent-soft: 68 42 31;
+}
+html.theme-lavender-lilac:not(.dark) {
+  --fb-bg: 248 245 253;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 238 232 250;
+  --fb-ink: 43 34 62;
+  --fb-muted: 100 88 124;
+  --fb-line: 218 207 237;
+  --fb-primary: 96 70 152;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 156 92 150;
+  --fb-accent-soft: 243 226 245;
+}
+html.dark.theme-lavender-lilac {
+  --fb-bg: 21 17 32;
+  --fb-surface: 32 26 47;
+  --fb-surface-2: 42 34 60;
+  --fb-ink: 238 231 250;
+  --fb-muted: 180 166 207;
+  --fb-line: 58 48 82;
+  --fb-primary: 183 157 240;
+  --fb-primary-ink: 24 15 44;
+  --fb-accent: 220 168 226;
+  --fb-accent-soft: 52 39 68;
+}
+html.theme-cozy-cream:not(.dark) {
+  --fb-bg: 250 244 232;
+  --fb-surface: 255 253 248;
+  --fb-surface-2: 244 233 213;
+  --fb-ink: 52 38 28;
+  --fb-muted: 116 95 76;
+  --fb-line: 226 209 183;
+  --fb-primary: 122 76 45;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 164 100 44;
+  --fb-accent-soft: 248 230 204;
+}
+html.dark.theme-cozy-cream {
+  --fb-bg: 27 22 18;
+  --fb-surface: 39 31 25;
+  --fb-surface-2: 51 40 32;
+  --fb-ink: 248 236 219;
+  --fb-muted: 202 178 150;
+  --fb-line: 72 57 44;
+  --fb-primary: 226 178 128;
+  --fb-primary-ink: 38 25 15;
+  --fb-accent: 240 190 137;
+  --fb-accent-soft: 64 46 31;
+}
+html.theme-balanced-colorful:not(.dark) {
+  --fb-bg: 247 249 250;
+  --fb-surface: 255 255 255;
+  --fb-surface-2: 235 241 247;
+  --fb-ink: 25 42 56;
+  --fb-muted: 89 105 119;
+  --fb-line: 212 222 232;
+  --fb-primary: 21 93 138;
+  --fb-primary-ink: 255 255 255;
+  --fb-accent: 186 74 64;
+  --fb-accent-soft: 253 231 224;
+}
+html.dark.theme-balanced-colorful {
+  --fb-bg: 13 22 31;
+  --fb-surface: 21 34 47;
+  --fb-surface-2: 28 45 61;
+  --fb-ink: 232 242 250;
+  --fb-muted: 158 183 202;
+  --fb-line: 42 63 82;
+  --fb-primary: 110 185 235;
+  --fb-primary-ink: 6 26 42;
+  --fb-accent: 246 166 144;
+  --fb-accent-soft: 56 38 44;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    min-width: 320px;
+  }
+  html[lang='ar'] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
+  html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { line-height: 1.45; }
+  ::selection { @apply bg-primary/20 text-ink; }
+  :focus-visible { outline: 2px solid rgb(var(--fb-primary)); outline-offset: 3px; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  *, *::before, *::after { scrollbar-width: thin; scrollbar-color: rgb(var(--fb-primary) / .35) transparent; }
+}
+
+@layer components {
+  .glass-panel { @apply border border-line bg-surface/90 backdrop-blur-lg; }
+  .soft-grid {
+    background-image: radial-gradient(rgb(var(--fb-primary) / .12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hero-blob { border-radius: 43% 57% 62% 38% / 45% 41% 59% 55%; }
+  .text-balance { text-wrap: balance; }
+}
+
+@keyframes trayFloat {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(-5px) rotate(.5deg); }
+}
+.tray-float { animation: trayFloat 5s ease-in-out infinite; }
+
+@keyframes steamRise {
+  0% { transform: translateY(10px) scale(.75); opacity: 0; }
+  25% { opacity: .8; }
+  100% { transform: translateY(-60px) scale(1.4) translateX(6px); opacity: 0; }
+}
+.steam-wisp { animation: steamRise 3s ease-out infinite; transform-origin: bottom center; }
+
+@keyframes teaRipple {
+  0% { transform: scale(.2); opacity: .9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.tea-ripple { animation: teaRipple .9s ease-out forwards; transform-origin: center; }
+
+@keyframes biscuitDip {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(14px) rotate(8deg); }
+}
+.biscuit-dip { animation: biscuitDip .7s ease-in-out infinite; }
+
+/* One deliberate dip: the snack bobs into the cup, then settles back. */
+@keyframes treatDip {
+  0% { transform: translate(-50%, -50%) scale(1.15) rotate(0); }
+  45% { transform: translate(-50%, -30%) scale(1.05) rotate(11deg); }
+  75% { transform: translate(-50%, -55%) scale(1.05) rotate(-6deg); }
+  100% { transform: translate(-50%, -50%) scale(1.15) rotate(0); }
+}
+.treat-dip { animation: treatDip .85s ease-in-out forwards; }
+
+/* A happy nibble: the snack shrinks as the companion takes a bite. */
+@keyframes treatNibble {
+  0% { transform: translate(-50%, -50%) scale(1.15) rotate(0); }
+  35% { transform: translate(-50%, -54%) scale(1.04) rotate(-8deg); }
+  70% { transform: translate(-50%, -49%) scale(.86) rotate(6deg); }
+  100% { transform: translate(-50%, -50%) scale(.98) rotate(0); }
+}
+.treat-nibble { animation: treatNibble .72s ease-in-out forwards; }
+
+@keyframes animalChew {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  35% { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+  70% { transform: translateY(1px) rotate(3deg) scale(1.02); }
+}
+.fb-animal-chew { animation: animalChew .5s ease-in-out infinite; transform-origin: center bottom; }
+
+@keyframes teaSway {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(2px) rotate(-3deg); }
+  60% { transform: translateY(-2px) rotate(3deg); }
+}
+.tea-sway { animation: teaSway .55s ease-in-out 2; transform-origin: center bottom; }
+
+@keyframes catDance {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-9px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(-2deg); }
+  75% { transform: translateY(-5px) rotate(2deg); }
+}
+.fb-cat-dance { animation: catDance 1.1s ease-in-out infinite; transform-origin: center bottom; }
+
+/* Gentle full-body idle for every companion; soft and slow by default. */
+@keyframes buddyBreathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-2px) scale(1.012, .99); }
+}
+.fb-buddy-idle, .fb-mascot-idle { animation: buddyBreathe 4.2s ease-in-out infinite; transform-origin: center bottom; }
+
+@keyframes mascotHead {
+  0%, 100% { transform: rotate(-1.3deg) translateX(-1px); }
+  50% { transform: rotate(1.3deg) translateX(1px); }
+}
+.fb-mascot-head { transform-origin: 80px 96px; animation: mascotHead 5.4s ease-in-out infinite; }
+
+@keyframes mascotTail {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
+}
+.fb-mascot-tail, .fb-dog-tail, .fb-fox-tail, .fb-snake-tail {
+  transform-origin: 112px 120px;
+  animation: mascotTail 2.6s ease-in-out infinite;
+}
+.fb-fox-tail { transform-origin: 48px 116px; }
+.fb-snake-tail { transform-origin: 118px 128px; }
+
+@keyframes mascotSteps {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+.fb-mascot-legs { animation: mascotSteps 3.8s ease-in-out infinite; }
+.fb-mascot-foot { transform-origin: 64px 145px; }
+.fb-foot-alt { animation: mascotSteps 3.8s ease-in-out infinite reverse; transform-origin: 96px 145px; }
+
+@keyframes mascotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.08); }
+}
+.fb-blink { transform-origin: center; animation: mascotBlink 6.8s ease-in-out infinite; }
+
+@keyframes mascotPlayful {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+.fb-mascot-playful { animation: mascotPlayful 1.5s ease-in-out infinite; transform-origin: center bottom; }
+
+/* Temporary active-minute encouragement. Never used for idle motion. */
+@keyframes encouragementRun {
+  0%, 100% { transform: translateX(-7px) translateY(0) rotate(-2deg); }
+  25% { transform: translateX(0) translateY(-5px) rotate(2deg); }
+  50% { transform: translateX(7px) translateY(0) rotate(-2deg); }
+  75% { transform: translateX(0) translateY(-5px) rotate(2deg); }
+}
+@keyframes encouragementLegs {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+.fb-encouragement-run { animation: encouragementRun .72s ease-in-out infinite !important; transform-origin: center bottom; }
+.fb-encouragement-run .fb-run-legs, .fb-encouragement-run .fb-mascot-legs { animation: encouragementLegs .36s ease-in-out infinite !important; transform-origin: 80px 142px; }
+.fb-encouragement-run .fb-run-body { animation: buddyBreathe 1.1s ease-in-out infinite !important; }
+.fb-encouragement-run .fb-mascot-head { animation: mascotHead .9s ease-in-out infinite !important; }
+.fb-encouragement-run .fb-mascot-tail { animation: mascotTail .45s ease-in-out infinite !important; }
+
+/* Ten-active-minute world chase: one short interaction, then normal idle. */
+@keyframes chaseHuman {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(2px, 0) rotate(1deg); }
+  40% { transform: translate(-2px, -2px) rotate(-1deg); }
+  70% { transform: translate(1px, 0) rotate(1deg); }
+}
+@keyframes chaseDart {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-26px, 0); }
+  32% { transform: translate(12px, -6px); }
+  50% { transform: translate(-18px, 0); }
+  68% { transform: translate(22px, -5px); }
+  84% { transform: translate(-6px, 0); }
+}
+@keyframes chaseHop {
+  0%, 100% { transform: translate(0, 0); }
+  18% { transform: translate(-14px, -12px); }
+  36% { transform: translate(8px, 0); }
+  54% { transform: translate(-10px, -9px); }
+  72% { transform: translate(18px, 0); }
+  88% { transform: translate(2px, -3px); }
+}
+@keyframes chaseOrbit {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-22px, -4px); }
+  40% { transform: translate(-4px, -12px); }
+  60% { transform: translate(18px, -2px); }
+  80% { transform: translate(2px, 4px); }
+}
+@keyframes chaseTag {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(9px, -2px); }
+  40% { transform: translate(-12px, -7px); }
+  60% { transform: translate(16px, 0); }
+  80% { transform: translate(-5px, -4px); }
+}
+.fb-chase-human, .fb-chase-dart, .fb-chase-hop, .fb-chase-orbit, .fb-chase-tag {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation-duration: 3.6s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+.fb-chase-human { animation-name: chaseHuman; }
+.fb-chase-dart { animation-name: chaseDart; }
+.fb-chase-hop { animation-name: chaseHop; }
+.fb-chase-orbit { animation-name: chaseOrbit; }
+.fb-chase-tag { animation-name: chaseTag; }
+@keyframes chaseFriend {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(5px, -3px) rotate(2deg); }
+  45% { transform: translate(-4px, 0) rotate(-2deg); }
+  70% { transform: translate(7px, -2px) rotate(1deg); }
+  88% { transform: translate(1px, 0) rotate(0deg); }
+}
+.fb-chase-banner {
+  pointer-events: none;
+  background: rgb(var(--fb-surface) / .96);
+  border: 1px solid rgb(var(--fb-primary) / .35);
+  box-shadow: 0 8px 20px rgb(var(--fb-primary) / .12);
+}
+.fb-chase-pair { gap: 2px; line-height: 0; }
+.fb-chase-pair svg { overflow: visible; }
+.fb-chase-partner {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: chaseFriend 3.6s ease-in-out forwards;
+}
+
+@keyframes strawWobble {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+.fb-straw-wobble { transform-origin: 88px 12px; animation: strawWobble 1.8s ease-in-out infinite; }
+
+@keyframes iceFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.fb-ice-float { animation: iceFloat 2.2s ease-in-out infinite; }
+
+@keyframes dogBounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(1deg); }
+}
+.fb-dog-bounce { animation: dogBounce 3.2s ease-in-out infinite; transform-origin: center bottom; }
+.fb-dog-tail { transform-origin: 122px 123px; animation: dogBounce 1.6s ease-in-out infinite; }
+
+@keyframes foxSwish {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(3deg); }
+}
+.fb-fox-swish { animation: foxSwish 4s ease-in-out infinite; transform-origin: center bottom; }
+.fb-fox-tail { transform-origin: 46px 116px; animation: foxSwish 2.2s ease-in-out infinite; }
+
+@keyframes snakeSway {
+  0%, 100% { transform: rotate(-2deg) translateX(0); }
+  50% { transform: rotate(2deg) translateX(2px); }
+}
+.fb-snake-sway, .fb-snake-tail { animation: snakeSway 4.4s ease-in-out infinite; transform-origin: center bottom; }
+
+@keyframes partyHop {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+@keyframes partyWag {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes partySpin {
+  0%, 100% { transform: rotate(-9deg) scale(1); }
+  50% { transform: rotate(9deg) scale(1.06); }
+}
+@keyframes partySway {
+  0%, 100% { transform: translateX(-4px) skewX(-3deg); }
+  50% { transform: translateX(4px) skewX(3deg); }
+}
+.fb-party-hop { animation: partyHop .8s ease-in-out infinite; }
+.fb-party-wag { animation: partyWag .55s ease-in-out infinite; }
+.fb-party-spin { animation: partySpin 1.1s ease-in-out infinite; }
+.fb-party-sway { animation: partySway 1.3s ease-in-out infinite; }
+.fb-party-main { filter: drop-shadow(0 0 10px rgb(var(--fb-accent) / .55)); transform-origin: center bottom; }
+.fb-party-guest { opacity: .9; transform-origin: center bottom; }
+
+/* One-time lifetime reward gift. Short, celebratory and skipped by reduced motion. */
+@keyframes giftWiggle {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  25% { transform: rotate(4deg) translateY(-5px); }
+  50% { transform: rotate(-2deg) translateY(0); }
+  75% { transform: rotate(3deg) translateY(-3px); }
+}
+.fb-gift-wiggle { animation: giftWiggle 1.4s ease-in-out infinite; transform-origin: center bottom; }
+@keyframes giftGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--fb-accent) / .25); }
+  50% { box-shadow: 0 0 0 14px rgb(var(--fb-accent) / 0); }
+}
+.fb-gift-box { animation: giftGlow 1.8s ease-out infinite; }
+@keyframes rewardPop {
+  0% { transform: scale(.82); opacity: 0; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.fb-reward-pop { animation: rewardPop .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(-14vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: .1; }
+}
+.fb-confetti {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+/* Companion-only calm switch. Celebrations still work; only idle motion stops. */
+html.no-companion-motion .fb-buddy-idle,
+html.no-companion-motion .fb-mascot-idle,
+html.no-companion-motion .fb-dog-bounce,
+html.no-companion-motion .fb-dog-idle,
+html.no-companion-motion .fb-fox-swish,
+html.no-companion-motion .fb-fox-idle,
+html.no-companion-motion .fb-rabbit-idle,
+html.no-companion-motion .fb-mouse-idle,
+html.no-companion-motion .fb-snake-sway,
+html.no-companion-motion .fb-snake-idle,
+html.no-companion-motion .fb-other-idle,
+html.no-companion-motion .fb-mascot-head,
+html.no-companion-motion .fb-mascot-body,
+html.no-companion-motion .fb-mascot-tail,
+html.no-companion-motion .fb-dog-tail,
+html.no-companion-motion .fb-fox-tail,
+html.no-companion-motion .fb-snake-tail,
+html.no-companion-motion .fb-mascot-legs,
+html.no-companion-motion .fb-foot-alt,
+html.no-companion-motion .fb-blink,
+html.no-companion-motion .fb-mascot-playful {
+  animation: none !important;
+}
+
+/* Ambient chase is opt-in too; reduced motion is handled globally below. */
+html.no-ambient-motion .fb-chase-human,
+html.no-ambient-motion .fb-chase-dart,
+html.no-ambient-motion .fb-chase-hop,
+html.no-ambient-motion .fb-chase-orbit,
+html.no-ambient-motion .fb-chase-tag,
+html.no-ambient-motion .fb-chase-partner {
+  animation: none !important;
+}
+
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

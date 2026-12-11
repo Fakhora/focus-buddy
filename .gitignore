@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Environment files and secrets (never commit these)
+.env
+.env.*
+!.env.example
+.vercel/
+.turso/
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+
+# Local databases and generated session data (never commit real user data)
+server/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Generated local logs and reports
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Unrelated archived projects kept locally only
+archive/
+verdant/
+wasla/
+
+# Kept on this machine only, intentionally excluded from the GitHub repository.
+# These belong to the separate VERDANT project / legacy Supabase reference and
+# are not used by Focus Buddy at runtime.
+public/images/greenhouse-hero.jpg
+public/images/greenhouse-detail.jpg
+supabase/migrations/0001_init.sql
