@@ -5,13 +5,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": [
-        "node_modules/libsql/**",
-        "node_modules/@libsql/**",
-        "node_modules/@neon-rs/**",
-        "node_modules/detect-libc/**"
-      ],
-      "memory": 1024,
+      "includeFiles": "node_modules/{libsql,@libsql,@neon-rs,detect-libc}/**",
       "maxDuration": 60
     }
   },
